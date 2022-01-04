@@ -27,13 +27,13 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.link [-m] [-p] <destination> [<source> ...]](#link--m--p-destination-source-)
     * [.link](#link)
     * [.unlink](#unlink)
-    * [.port [<port name>]](#port-port-name)
+    * [.port [\<port name\>]](#port-port-name)
     * [.lurk](#lurk-1)
     * [.message [message text]](#message-message-text)
     * [.monitor [disable] <callsign>](#monitor-disable-callsign)
     * [.mute](#mute)
     * [.mute chat .unmute chat](#mute-chat-unmute-chat)
-    * [.pausetime .pausetime <time constant>](#pausetime-pausetime-time-constant)
+    * [.pausetime \<time constant\>](#pausetime-time-constant)
     * [.play4 [-f] [-i] <filename> [displayed name]](#play4--f--i-filename-displayed-name)
     * [.play4 -u <user> <filename>](#play4--u-user-filename)
     * [.users](#users)
@@ -48,12 +48,12 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.dns refresh](#dns-refresh)
     * [.quote <command line>](#quote-command-line)
     * [.quickexit](#quickexit)
-    * [.record \<filename\>](#record-filename)
+    * [.record <filename>](#record-filename)
     * [.record stop](#record-stop)
     * [.refresh](#refresh)
     * [.rehash](#rehash)
-    * [.set \<variable\>](#set-variable)
-    * [.set \<variable\> = \<value\>](#set-variable--value)
+    * [.set <variable>](#set-variable)
+    * [.set <variable> = <value>](#set-variable--value)
     * [.shutdown](#shutdown)
     * [.list add <filename> <description>](#list-add-filename-description)
     * [.list](#list)
@@ -82,7 +82,7 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.say [-c] <wavefile>](#say--c-wavefile)
     * [.sweep](#sweep)
     * [.tonegen](#tonegen)
-    * [.port [<port name>]](#port-port-name-1)
+    * [.port [\<port name\>]](#port-port-name-1)
     * [.rxfrequency <frequency>](#rxfrequency-frequency)
     * [.txoffset <transmitter offset from receiver frequency>](#txoffset-transmitter-offset-from-receiver-frequency)
     * [.rxtone](#rxtone)
@@ -292,7 +292,7 @@ These are additive, if you mute conferences in one command and then mute rf user
 
 This commands allows a sysop to control if text messages are sent to him. The command affects the sysop issuing the command only, text messages continue to be forwarded to other users. This command is useful for net control stations who are trying to read the user list while a lively off topic QSO is going on the background in text mode.
 
-### .pausetime .pausetime \<time constant\>
+### .pausetime \<time constant\>
 
 This command allows the configuration variable PauseTime to be adjusted as needed during normal operation. The PauseTime variable sets the minimum gap between transmissions on the conference. Stations who jump in before the minimum time has elapsed will be sent a warning message and will not be repeated until the minimum pause time has elapsed.
 
