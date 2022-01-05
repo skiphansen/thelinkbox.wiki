@@ -179,18 +179,22 @@ When theBridge is linked to another theBridge running version 0.33 or later then
 
 The .connect command can actually be used to connect to any station it is not restricted to conferences. If a connection is established to an user station he will be able to disconnect using the usual method, this is equivalent to an administrator entering the .disconnect command.
 
--a: specifies use ADPCM codec (RTP and Speak Freely protocols only)  
--f: specifies that a connection started in the full duplex mode.  
--m: specifies that a connection started in the .monitor mode. The ".monitor disable" command can be used to set the connection to full transceive.  
--n: specifies a nailed up connection (not disconnected by disconnect all)  
--p: specifies the network port to use.  
--s: specifies that the connnection should be made using the speak freely protocol rather than the default EchoLink protocol. The speak freely protocol is provided for compatability with other applications.  
--r: specifies that the connection should be made using the RTP protocol rather than the default EchoLink protocol. The RTP protocol is the prefered protocol for anything other than EchoLink connections.  
--u: specifies use uLaw codec (RTP and Speak Freely protocols only)  
--7: specifies use G.726 codec (RTP protocols only)
+|     |    |
+|:---:|:---|
+| -a | specifies use ADPCM codec (RTP and Speak Freely protocols only) |
+| -f | specifies that a connection started in the full duplex mode. |
+| -m | specifies that a connection started in the .monitor mode. The ".monitor disable" command can be used to set the connection to full transceive. |
+| -n | specifies a nailed up connection (not disconnected by disconnect all) |
+| -p | specifies the network port to use. |
+| -s | specifies that the connnection should be made using the speak freely protocol rather than the default EchoLink protocol. The speak freely protocol is provided for compatability with other applications. |
+| -r | specifies that the connection should be made using the RTP protocol rather than the default EchoLink protocol. The RTP protocol is the prefered protocol for anything other than EchoLink connections. |
+| -u | specifies use uLaw codec (RTP and Speak Freely protocols only) |
+| -7 | specifies use G.726 codec (RTP protocols only) |
 
-ALL: on the ".disconnect" command disconnects all users, not just users who were connected to using the ".connect" command.  
-LAST: on the ".disconnect" just disconnects the last station that connected leaving any other users connected.
+|   |   |
+|:---:|:---|
+| ALL | disconnects all users, not just users who were connected to using the ".connect" command. |
+| LAST | disconnects the last station that connected leaving any other users connected. |
 
 The station that's currently talking may be specified by a dot "." character to save typing the entire callsign.
 
@@ -274,13 +278,15 @@ These variations of the .mute and .unmute commands affect a group of stations at
 
 Where the various suffixes mean:
 
--a: All users (except yourself)  
--c: tbd conferences  
--e: Echolink conferences  
--r: RF users (-R and -L stations)  
--s: Sysops and Admins  
--t: Station talking  
--u: PC users  
+|   |   |
+|:---:|:---|
+| -a | All users (except yourself) |
+| -c | tbd conferences |
+| -e | Echolink conferences |
+| -r | RF users (-R and -L stations) |
+| -s | Sysops and Admins |
+| -t | Station talking |
+| -u | PC users |
 
 You can use more than one option in a command so if you want to mute both RF users and PC users, but not conferences and sysops as well as a specific conference you could enter" ".mute -ru *echotest*"
 
@@ -318,33 +324,37 @@ This variation of play4 command allows a recording to be played for a specifc us
 
 The .users command lists the callsign of all conference users in order of login along with their attributes. This command is particularly useful for net control operators by enabling them to see more stations than will fit in the EchoLink client's info window.
 
--b - suppresses display of user attributes.  
--c - displays the amount of time each user has been connected.  
--t - displays time since the user last transmitted.  
+|   |   |
+|:---:|:---|
+| -b | suppresses display of user attributes. |
+| -c | displays the amount of time each user has been connected. |
+| -t | displays time since the user last transmitted. |
 
 The meaning of the attribute characters may be display by the ".user ?" command. They are as follows:
 
-A	logged in as an administrator.  
-a	ADPCM CODEC  
-B	a linked theBridge conference.  
-C	a linked conference other than theBridge.  
-c	chat text suppressed  
-F	playing a file (using the .play or .test commands).  
-f	Full duplex connection  
-K	Kicked.  
-L	lurker.  
-M	audio and text are muted.  
-m	audio is muted.  
-P	a permanent connection (connected by a .connect command).  
-R	receive only (monitored).  
-S	logged in as a sysop.  
-T	currently Talking.  
-u	uLaw CODEC  
-x	not currently active in the conference.  
-\*	using Asterisk protocol.  
-0	using Speak Freely protocol.  
-1	using RTP protocol.  
-!	an old version of theBridge which sent SDES packets containing a private "txt" extension field.  
+|   |   |
+|:---:|:---|
+| A | logged in as an administrator. |
+| a | ADPCM CODEC |
+| B | a linked theBridge conference. |
+| C | a linked conference other than theBridge. |
+| c | chat text suppressed |
+| F | playing a file (using the .play or .test commands). |
+| f | Full duplex connection |
+| K | Kicked. |
+| L | lurker. |
+| M | audio and text are muted. |
+| m | audio is muted. |
+| P | a permanent connection (connected by a .connect command). |
+| R | receive only (monitored). |
+| S | logged in as a sysop. |
+| T | currently Talking. |
+| u | uLaw CODEC |
+| x | not currently active in the conference. |
+| \* | using Asterisk protocol. |
+| 0 | using Speak Freely protocol. |
+| 1 | using RTP protocol. |
+| ! | an old version of theBridge which sent SDES packets containing a private "txt" extension field. |
 
 ### .belchfilter  
 ### .belchfilter \<time constant\>
@@ -549,22 +559,25 @@ The .sweep command is used to generate an audio test tone or audio frequency swe
 
 .tongen !\<id\>
 
-ID \<number\>	Assign a reference number the tone for future reference.  
-TF1 \<freq\>	Set Tone 1 frequency, 0 = no tone  
-EF1 \<freq\>	Set Tone 1 end frequency for sweeps (starts at TF1)  
-TL \<level\>	Set Tone 1 and 2 level  
-TF2 \<freq\>	Set Tone 2 frequency, 0 = no tone  
-TL2 \<level\>	Set Tone 2 level  
-DUR \<duration\>	duration of tone segment or the DTMF digit active time in milliseconds.  
-PAUSE \<time\>	The amount of silence in milliseconds between DTMF digits.  
-WPM \<speed\>	Set speed of CW message in words per minute.  
-CW \<cw msg\>	Send specified message in morse code at speed specified by WPM using a tone frequency specified by TF1 and tone level specified by TL.  
-DTMF \<dtmf\>	Send DTMF tones \<dtmf\> with tone level specified by TL and TL2, active duration specified by DUR and interadigit time specified by PAUSE. If DUR is not specified the active duration is defined by the configuration file variable DtmfEncodeDuration. If PAUSE is not specified the intradigit time is defined by the configuration file variable DtmfEncodePause.  
-#\<id\>	Play saved ToneSpec \<id\> which was previously stored by the tonespec configuration variable.  
-!\<id\>	Cancel ToneSpec \<id\> if it is running  
-FILE path	Tone segment is contents of specified 8 Khz wav file.  
-RPT \<count\>	repeat pattern from the beginning or last rpt count times.  
-The .tonegen command is used to generate tones for various purposes such as courtesy tones, command  acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.  
+|                |    |
+|:---------------|:---|
+| ID \<number\> | Assign a reference number the tone for future reference. |
+| TF1 \<freq\> | Set Tone 1 frequency, 0 = no tone |
+| EF1 \<freq\> | Set Tone 1 end frequency for sweeps (starts at TF1) |
+| TL \<level\> | Set Tone 1 and 2 level |
+| TF2 \<freq\> | Set Tone 2 frequency, 0 = no tone |
+| TL2 \<level\> | Set Tone 2 level |
+| DUR \<duration\> | duration of tone segment or the DTMF digit active time in milliseconds. |
+| PAUSE \<time\> | The amount of silence in milliseconds between DTMF digits. |
+| WPM \<speed\> | Set speed of CW message in words per minute. |
+| CW \<cw msg\> | Send specified message in morse code at speed specified by WPM using a tone frequency specified by TF1 and tone level specified by TL. |
+| DTMF \<dtmf\> | Send DTMF tones \<dtmf\> with tone level specified by TL and TL2, active duration specified by DUR and interadigit time specified by PAUSE. If DUR is not specified the active duration is defined by the configuration file variable DtmfEncodeDuration. If PAUSE is not specified the intradigit time is defined by the configuration file variable DtmfEncodePause. |
+| #\<id\> | Play saved ToneSpec \<id\> which was previously stored by the tonespec configuration variable. |
+| !\<id\> | Cancel ToneSpec \<id\> if it is running |
+| FILE path | Tone segment is contents of specified 8 Khz wav file. |
+| RPT \<count\> | repeat pattern from the beginning or last rpt count times. |
+
+The .tonegen command is used to generate tones for various purposes such as courtesy tones, command  acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.
 
 Tone specifications can be stored for future use by providing an ID field and assigning them to the ToneSpec configuration file variable. Stored tones can be played back by referencing the ID for example .tonegen #123. Additionally many internal events may automatically trigger tones which are assigned to the event. Tones that are assigned IDs may also be cancelled before they complete by referencing the ID. For example ".tonegen !123".
 
