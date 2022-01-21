@@ -31,7 +31,7 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.lurk](#lurk-1)
     * [.message [message text]](#message-message-text)
     * [.monitor [disable] \<callsign\>](#monitor-disable-callsign)
-    * [.mute](#mute)
+    * [[un]mute -[aceprstuX] [\<call\> ...] [.] [chat]](#mute)
     * [.mute chat .unmute chat](#mute-chat-unmute-chat)
     * [.pausetime \<time constant\>](#pausetime-time-constant)
     * [.play4 [-f] [-i] \<filename\> [displayed name]](#play4--f--i-filename-displayed-name)
@@ -254,7 +254,7 @@ This command allows you to put a station in to a talk only mode. This command is
 The disable option is used to return a station to full transceive operation.
 
 ### .mute  
-Usage: mute -[aceprstuX] [\<call\> ...] [.] [chat]
+Usage: [un]mute -[aceprstuX] [\<call\> ...] [.] [chat]
 
 This command allows you to put a station into a listen only mode. This command is particularly useful during nets to prevent repeater IDs, courtesy tones, and confused users from interrupting a net out of turn. The .mute command takes effect immediately and remains in effect as long as the station remains logged in or until it is canceled by the .unmute command.
 
@@ -263,14 +263,6 @@ The "-p" option causes the station to be persistantly muted. Normally, if a mute
 The station that's currently talking may be specified by a dot "." character to save typing the entire callsign.
 
 If the .mute command is given without an argument a list of stations that are currently muted is displayed.
-
-[.mute][.unmute] -r  
-[.mute][.unmute] -c  
-[.mute][.unmute] -u  
-[.mute][.unmute] -s  
-[.mute][.unmute] -t  
-[.mute][.unmute] -a  
-[.mute][.unmute] -e  
 
 These variations of the .mute and .unmute commands affect a group of stations at a time and additionally put the conference into a mode were new connections from stations of that type are automatically muted as well. These commands are primarily of use for controlling large nets such as the N2LEN 9/11 net.
 
@@ -286,7 +278,7 @@ Where the various suffixes mean:
 | -s | Sysops and Admins |
 | -t | Station talking |
 | -u | PC users |
-| -x | chat text from user |
+| -X | chat text from user |
 
 
 You can use more than one option in a command so if you want to mute both RF users and PC users, but not conferences and sysops as well as a specific conference you could enter" ".mute -ru *echotest*"
