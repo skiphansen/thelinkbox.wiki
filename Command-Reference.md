@@ -254,9 +254,7 @@ This command allows you to put a station in to a talk only mode. This command is
 The disable option is used to return a station to full transceive operation.
 
 ### .mute  
-.mute \<-p\> .  
-.mute \<callsign\> [\<callsign\> ...]  
-.unmute \<-p\> \<callsign\> [\<callsign\> ...]  
+Usage: mute -[aceprstuX] [\<call\> ...] [.] [chat]
 
 This command allows you to put a station into a listen only mode. This command is particularly useful during nets to prevent repeater IDs, courtesy tones, and confused users from interrupting a net out of turn. The .mute command takes effect immediately and remains in effect as long as the station remains logged in or until it is canceled by the .unmute command.
 
@@ -283,10 +281,13 @@ Where the various suffixes mean:
 | -a | All users (except yourself) |
 | -c | tbd conferences |
 | -e | Echolink conferences |
+| -p | Persistent |
 | -r | RF users (-R and -L stations) |
 | -s | Sysops and Admins |
 | -t | Station talking |
 | -u | PC users |
+| -x | chat text from user |
+
 
 You can use more than one option in a command so if you want to mute both RF users and PC users, but not conferences and sysops as well as a specific conference you could enter" ".mute -ru *echotest*"
 
