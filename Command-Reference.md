@@ -81,7 +81,7 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.say [-c] [-s] \<text phrase\>](#say--c--s-text-phrase)
     * [.say [-c] \<wavefile\>](#say--c-wavefile)
     * [.sweep](#sweep)
-    * [.tonegen](#tonegen)
+    * [.tonegen [-p] [-P] [-c \<script-file\>]](#tonegen)
     * [.port [\<port name\>]](#port-port-name-1)
     * [.rxfrequency \<frequency\>](#rxfrequency-frequency)
     * [.txoffset \<transmitter offset from receiver frequency\>](#txoffset-transmitter-offset-from-receiver-frequency)
@@ -538,22 +538,25 @@ The .sweep command is used to generate an audio test tone or audio frequency swe
 
 ### .tonegen
 
-.tonegen [ID \<id\> ] [TF1 \<freq\> [EF1 \<freq\>]] [TL \<level\>] [TF2 \<freq\>] [TL2 \<level\>] DUR \<duration\> [RPT \<count\>] : ...
+.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] [TF1 \<freq\> [EF1 \<freq\>]] [TL \<level\>] [TF2 \<freq\>] [TL2 \<level\>] DUR \<duration\> [RPT \<count\>] : ...
 
-.tonegen [ID \<id\> ] [TF1 \<freq\>] [TL \<level\>] [WPM \<speed\> ] CW \<cw message\>:
+.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] [TF1 \<freq\>] [TL \<level\>] [WPM \<speed\> ] CW \<cw message\>:
 
-.tonegen [ID \<id\> ] [TL \<row level\>] [TL2 \<column level\> ] [DUR \<active time\>] [PAUSE \<pause time\>] DTMF \<dtmf buttons\> :
+.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] [TL \<row level\>] [TL2 \<column level\> ] [DUR \<active time\>] [PAUSE \<pause time\>] DTMF \<dtmf buttons\> :
 
-.tonegen [ID \<id\> ] FILE \<path to file\>:
+.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] FILE \<path to file\>:
 
-.tonegen [ID \<id\> ] AX25 \<packet data\>:
+.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] AX25 \<packet data\>:
 
-.tonegen #\<id\>
+.tonegen [-p] [-P] [-c \<script-file\>] #\<id\>
 
-.tongen !\<id\>
+.tongen [-p] [-P] [-c \<script-file\>] !\<id\>
 
 |                |    |
-|:---------------|:---|
+|:---------------:|:---|
+| -p | Send the generated tone to the current nodes peers rather than the port itself. Peers are other nodes that are currently connected to the current nodes receiver. The option is useful for DTMF regeneration among other things. |
+| -P | Send generated tones to the current node as well as the node's peers. |
+| -c \<script-file\> | Execute the specified command when the tone completes playback. |
 | ID \<number\> | Assign a reference number the tone for future reference. |
 | TF1 \<freq\> | Set Tone 1 frequency, 0 = no tone |
 | EF1 \<freq\> | Set Tone 1 end frequency for sweeps (starts at TF1) |
