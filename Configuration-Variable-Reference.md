@@ -516,7 +516,7 @@ Set the AprsSymbolTable and AprsSymbolCode variables to select the ARPR symbol f
 
 #### AvrsInterval = 600
 
-Undocumented. Update interval for Avrs. Default 600 (10 minutes).
+Undocumented. Update interval for AVRS. Default 600 (10 minutes).
 
 ### include port.conf
 
@@ -665,6 +665,7 @@ Like COS_KeyCode but for CTCSS decode
 CTCSS output level for TxCtcssMethod 1:  0 = no output, 32768 = full scale output.
 
 ### CtcssDecoderSamples = 3200
+
 Undocumented. See linkbox/ports.cpp.
 
 ### CtcssRxThreshold = 6000
@@ -777,48 +778,6 @@ The DTMFPrefix variable assigns a prefix that must be entered before DTMF comman
 Undocumented. Default is 1. From linkbox/ports.cpp...
 if(EnableDtmfCtcssFilter) { pDtmf = DtmfBuf; ApplyCtcssFilter(AudioInPtr,DtmfBuf,Samples,DtmfCtcssFilterTemp); }
 
-### EnableHamlib = 0
-Undocumented. Default is 0. Other than linkbox/configvars.cpp and linkbox/ports.h this variable is not used.
-
-### EnableRfPHG = 0
-
-Set this variable to send your transmitter power, antenna height and antenna gain in APRS packets sent via RF. 
-
-NB: The Kenwood D7 and D700 radios are confused by these values and they are not very readable to humans since each value is encoded into a single digit
-
-### GpioSysClassId
-Undocumented. linkbox/ports.cpp comment..."GpioSysClassId should be set (i.e. != -1) for TxKeyMethod 7"
-
-### HalfDuplexRF = 0
-Set HalfDuplexRF if your RF link is half duplex.  This is prevent the transmitter from keying while you are talking. Default is 0.
-
-### HamlibCIVAddr = 0
-Undocumented. Default is 0. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h. 
-
-### HamlibDaemon
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibDaemonArgs
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibIPAddress
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibPortName
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibPortSpeed = 9600
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibRigModel = 0
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibTCPLocal = 1
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
-### HamlibTCPPort = 4532
-Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
-
 ### HangTime = 0
 Transmitter hang time (carrier delay).  Amount of time transmitter PTT is held active after inputs have stopped in milliseconds.
 
@@ -827,10 +786,6 @@ Set this to the number of seconds between IDs.
 
 ### IdNoCTCSS = 0
 Undocumented. linkbox/ports.cpp logic seems to say enabling this variable mutes CTCSS for ID.
-
-### InfoFile
-
-Undocumented. Does not appear to be used.
 
 ### InitPPData = 255
 
@@ -862,14 +817,11 @@ The LinkVoipOut variable defines if this port is linked to outgoing VoIP connect
 Some user's voices sound enough like touchtones to cause false decodes. If MuteDTMF is active such false decodes will cause the user's transmission to be muted for DTMFCommandTimeout unless something is done about it. The Min1stDigitHoldTime and Dtmf1stDigits variables attempt to mitigate such problems.
 The Min1stDigitHoldTime variable defines the minimum amount of time in millisedconds that a DTMF digit that initiates a DTMF command sequence is held.  If the digit (or voice false) is decoded for less than this time a DTMF command sequence is not started and if the audio was muted by MuteDTMF it is unmuted.  This minimum only applies to the first digit of a command sequence, the remaining digits may be entered as fast as the decoder will take them.
 
-### MinAudioWrite = 0
-Undocumented. Refer to linkbox/ports.cpp source.
-
 ### MinDtmfInterdigitTime = 100
 The minimum amount of time between repeated digits in milliseconds. Users in marginal areas, marginal decoders, incorrect levels or other problems can cause a single DTMF digit held longer than the decoder's decode time to be decoded multiple times.  This variable specifies a minimum delay time between identical digits for them to be accepted as distinct entries. 
 
 ### Monitor
-Undocumented. Only found in linkbox/configvars.cpp
+Undocumented. Found in linkbox/configvars.cpp to set bMonitor internal variable.
 
 ### MuteDTMF = 1
 Set the MuteDTMF variable to stop DTMF transmissions to this port's transmitter.  This is typically set for repeater and remote base ports and unset for link ports.
@@ -1030,7 +982,7 @@ Transmitter timeout timer in seconds.  Set to zero to disable timeouts
 id of the ToneSpec of tone to play on transmitter timeout.
 
 ### TxTone
-Undocumented. See linkbox/ports.cpp. Also see TxTone command.
+Undocumented. See linkbox/ports.cpp. Also see TxTone command and RxTone variable.
 
 ### UngatedRx = 1
 If the sound board input is connected to an audio source that is not gated by COS (it has noise on it when no one is talking) then set UngatedRx variable, optional.
@@ -1062,9 +1014,6 @@ Specifies the number of milliseconds of an input level below the VoxThreshold be
 ### VoxThreshold = 4000
 This variable specifies the minimum input level to trip the Vox.
 
-### VoxTripDelay = 0
-Undocumented. Does not seem to be used.
-
 ## Other misc configuration variables
 
 Most of these variables are likley used for development or were not fully implemented.
@@ -1091,9 +1040,55 @@ The Debug variable cat be set to bitmapped values to enable logging of various d
 
 Undocumented. Used in src/dirclient.c to enable/disable compressed directory updates.
 
+### EnableHamlib = 0
+Undocumented. Default is 0. Other than linkbox/configvars.cpp and linkbox/ports.h this variable is not used.
+
+### EnableRfPHG = 0
+
+Set this variable to send your transmitter power, antenna height and antenna gain in APRS packets sent via RF. 
+
+NB: The Kenwood D7 and D700 radios are confused by these values and they are not very readable to humans since each value is encoded into a single digit
+
+### GpioSysClassId
+Undocumented. linkbox/ports.cpp comment..."GpioSysClassId should be set (i.e. != -1) for TxKeyMethod 7"
+
+### HalfDuplexRF = 0
+Set HalfDuplexRF if your RF link is half duplex.  This is prevent the transmitter from keying while you are talking. Default is 0.
+
+### HamlibCIVAddr = 0
+Undocumented. Default is 0. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h. 
+
+### HamlibDaemon
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibDaemonArgs
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibIPAddress
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibPortName
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibPortSpeed = 9600
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibRigModel = 0
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibTCPLocal = 1
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
+### HamlibTCPPort = 4532
+Undocumented. Does not appear to be used other than in linkbox/configvars.cpp and linkbox/ports.h.
+
 ### iLinkDirServer = 0
 
 Undocumented. Default is 0. Related to user authentication from iLink directory server.
+
+### InfoFile
+
+Undocumented. Does not appear to be used.
 
 ### LinkConferences = 1
 
@@ -1103,6 +1098,9 @@ Undocumented. Default is 1.
 
 Undocumented. Default is 0. Does not appear to be utilized in source.
 
+### MinAudioWrite = 0
+Undocumented. Refer to linkbox/ports.cpp source.
+
 ### SDES_Interval = 10
 
 The interval between sending SDES packet updates in seconds. Default is 10 seconds.
@@ -1110,4 +1108,7 @@ The interval between sending SDES packet updates in seconds. Default is 10 secon
 ### SF_SWL_Only = 0
 
 Undocumented.
+
+### VoxTripDelay = 0
+Undocumented. Does not seem to be used.
 
