@@ -715,6 +715,8 @@ The name of the serial device to use:
 	For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
 	For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
 
+Note: Do not use "tlbcmd .set DevName" as this may lock up or crash the tlb program.
+
 ### DH_ClockBit = 16
 ### DH_DataBit = 32
  DH_ClockBit and DH_DataBit variables define where a Doug Hall interface is connected on the parallel port or USB Dongles GPIO lines.
@@ -919,6 +921,8 @@ Baud rate used to talk to WB2REM / VA3TO style serial Echo interface boards.
 The name of the serial device to use:
 	For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
 	For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
+
+Note: Do not use "tlbcmd .set SerialDevName" as this may lock up or crash the tlb program.
 
 ### ShareIRLP_Port = 1
 
