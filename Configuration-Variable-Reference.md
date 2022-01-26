@@ -1,6 +1,6 @@
 This configuration variable reference lists and describes the configuration variables that are defined in configuration files. There are sections describing Common, Port and VoIP configuration variables, as well as subsections for APRS/AVRS, CTCSS and others. 
 
-Variable names are case sensitive. Lines or text in configuration files prefixed with the semicolon (;) or hasn (#) characters are ignored as comments. Blank lines are also ignored.
+Lines or text in configuration files prefixed with the semicolon (;) or hasn (#) characters are ignored as comments. Blank lines are also ignored.
 
 Thelinkbox is based on the code from the "thebridge" EchoLink conference server package and uses the same configuration file plus variables that are unique to thelinkbox.  In the following mentally replace "conference" with "node".  i.e. The ConferenceCall variable is really the callsign of your node.
 
