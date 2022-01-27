@@ -246,7 +246,7 @@ These variables control the pauses between transmission when playing back record
 
 The original pauses between transmission are unmodified when MaxPlayBackPause is set to a large value and MinPlayBackPause is set to zero.
 
-The purpose of these variables are to allow pauses to either be compressed or expanded for playback purposes.  For example setting MinPlayBackPause to 5000 (5 seconds) will expand pauses between transmission to 5 seconds to provide breaks to allow half duplex repeater links to be dropped during playback.
+The purpose of these variables are to allow pauses to either be compressed or expanded for playback purposes.  For example setting MinPlayBackPause to 5 (5 seconds) will expand pauses between transmission to 5 seconds to provide breaks to allow half duplex repeater links to be dropped during playback.
 On the other hand setting a MaxPlayBackPause allows long pauses to be shortened. Also see MaxPlayWithoutPause.
 
 #### MaxPlayWithoutPause = 180
