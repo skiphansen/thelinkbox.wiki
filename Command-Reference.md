@@ -75,6 +75,7 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.pcm record \<test point\>](#pcm-record-test-point)
     * [.pcm close \<test point\>](#pcm-close-test-point)
     * [.pcm ?](#pcm-)
+    * [.rxlevel](#rxlevel)
     * [.script \<path\>](#script-path)
     * [.sendbeacon [-a] [-x]](#sendbeacon--a--x)
     * [.shutup](#shutup)
@@ -501,6 +502,24 @@ The unlink command is (much a you might expect) the reverse of the .link command
 ### .pcm ?
 
 The .pcm command allows raw PCM data from various points in the signal path for the current port to be saved to disk. This command is primarily an debug aid. When the .pcm command is run with a "?" argument a list of available test points is displayed.
+
+### .rxlevel
+
+	.rxlevel
+	.rxlevel -c
+	.rxlevel -q
+
+The .rxlevel command to displays received audio level statistics from physical ports or VoIP connections.  This command displays the value of the minimum and maximum samples, the running total, the RMS level and the number of samples that were monitored.  The values are cleared after each .rxlevel command and then new values are accumulated for about one second.
+
+The -c switch enables a continuous display of levels several times a second until another .rxlevel command is entered.
+
+The -q switch suppresses the column header line.  For example:
+
+	tlb> .rxlevel
+	Min     Max     Total   RMS     Samples
+	-8230   7167    -46     4256    512
+
+The maximum possible value for 16 bit sound cards is 32767, the minimum value is -32768.  There is no formal standard value for "full modulation", but examining the reference IRLP and EchoLink audio recordings shows that peak "modulation" is about 80% of full scale or about +/-26000.
 
 ### .script \<path\>
 
