@@ -81,7 +81,7 @@ This is the command reference for the theLinkBox repeater controller and linking
     * [.say [-c] [-s] \<text phrase\>](#say--c--s-text-phrase)
     * [.say [-c] \<wavefile\>](#say--c-wavefile)
     * [.sweep](#sweep)
-    * [.tonegen [-p] [-P] [-c \<script-file\>]](#tonegen)
+    * [.tonegen](#tonegen)
     * [.port [\<port name\>]](#port-port-name-1)
     * [.rxfrequency \<frequency\>](#rxfrequency-frequency)
     * [.txoffset \<transmitter offset from receiver frequency\>](#txoffset-transmitter-offset-from-receiver-frequency)
@@ -538,25 +538,25 @@ The .sweep command is used to generate an audio test tone or audio frequency swe
 
 ### .tonegen
 
-.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] [TF1 \<freq\> [EF1 \<freq\>]] [TL \<level\>] [TF2 \<freq\>] [TL2 \<level\>] DUR \<duration\> [RPT \<count\>] : ...
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] [ID \<id\> ] [TF1 \<freq\> [EF1 \<freq\>]] [TL \<level\>] [TF2 \<freq\>] [TL2 \<level\>] DUR \<duration\> [RPT \<count\>] : ...
 
-.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] [TF1 \<freq\>] [TL \<level\>] [WPM \<speed\> ] CW \<cw message\>:
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] [ID \<id\> ] [TF1 \<freq\>] [TL \<level\>] [WPM \<speed\> ] CW \<cw message\>:
 
-.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] [TL \<row level\>] [TL2 \<column level\> ] [DUR \<active time\>] [PAUSE \<pause time\>] DTMF \<dtmf buttons\> :
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] [TL \<row level\>] [TL2 \<column level\> ] [DUR \<active time\>] [PAUSE \<pause time\>] DTMF \<dtmf buttons\> :
 
-.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] FILE \<path to file\>:
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] FILE \<path to file\>:
 
-.tonegen [-p] [-P] [-c \<script-file\>] [ID \<id\> ] AX25 \<packet data\>:
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] AX25 \<packet data\>:
 
-.tonegen [-p] [-P] [-c \<script-file\>] #\<id\>
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] #\<id\>
 
-.tongen [-p] [-P] [-c \<script-file\>] !\<id\>
+.tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] !\<id\>
 
 |                |    |
 |:---------------:|:---|
 | -p | Send the generated tone to the current nodes peers rather than the port itself. Peers are other nodes that are currently connected to the current nodes receiver. The option is useful for DTMF regeneration among other things. |
 | -P | Send generated tones to the current node as well as the node's peers. |
-| -c \<script-file\> | Execute the specified command when the tone completes playback. |
+| -c | Execute the specified command or script when the tone completes playback. [script \<script-file\>] [\<command\>] |
 | ID \<number\> | Assign a reference number the tone for future reference. |
 | TF1 \<freq\> | Set Tone 1 frequency, 0 = no tone |
 | EF1 \<freq\> | Set Tone 1 end frequency for sweeps (starts at TF1) |
@@ -573,7 +573,7 @@ The .sweep command is used to generate an audio test tone or audio frequency swe
 | FILE path | Tone segment is contents of specified 8 Khz wav file. |
 | RPT \<count\> | repeat pattern from the beginning or last rpt count times. |
 
-The .tonegen command is used to generate tones for various purposes such as courtesy tones, command  acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc.
+The .tonegen command is used to generate tones for various purposes such as courtesy tones, command  acknowledgements, invalid command indication, timeouts, DTMF cover tones, busy tones, dial tones, etc. Use the .port command to select a port to apply the .tonegen command.
 
 Tone specifications can be stored for future use by providing an ID field and assigning them to the ToneSpec configuration file variable. Stored tones can be played back by referencing the ID for example .tonegen #123. Additionally many internal events may automatically trigger tones which are assigned to the event. Tones that are assigned IDs may also be cancelled before they complete by referencing the ID. For example ".tonegen !123".
 
