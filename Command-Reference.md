@@ -504,7 +504,7 @@ The .pcm command allows raw PCM data from various points in the signal path for 
 
 ### .script \<path\>
 
-The .script command allows any program or script to be executed. This command is only available for use by the DTMF command parser. This provides a very powerful way to extend the functionality of thelinkbox by the addition of user programs.
+The .script command allows any program or script to be executed. This command is only available for use by the DTMF command parser. This provides a very powerful way to extend the functionality of thelinkbox by the addition of user programs. The $TLB_PORT environment variable will contain the name of the port executing the script.
 
 ### .sendbeacon [-a] [-x]
 
@@ -556,7 +556,7 @@ The .sweep command is used to generate an audio test tone or audio frequency swe
 |:---------------:|:---|
 | -p | Send the generated tone to the current nodes peers rather than the port itself. Peers are other nodes that are currently connected to the current nodes receiver. The option is useful for DTMF regeneration among other things. |
 | -P | Send generated tones to the current node as well as the node's peers. |
-| -c | Execute the specified command or script when the tone completes playback. [script \<script-file\>] [\<command\>] |
+| -c | Execute the specified command or script when the tone completes playback. [script \<script-file\>] [\<command\>] The $TLB_PORT environment variable will contain the name of the port executing the script. |
 | ID \<number\> | Assign a reference number the tone for future reference. |
 | TF1 \<freq\> | Set Tone 1 frequency, 0 = no tone |
 | EF1 \<freq\> | Set Tone 1 end frequency for sweeps (starts at TF1) |
