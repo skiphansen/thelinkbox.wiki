@@ -180,7 +180,7 @@ When theBridge is linked to another theBridge running version 0.33 or later then
 
 The .connect command can actually be used to connect to any station it is not restricted to conferences. If a connection is established to an user station he will be able to disconnect using the usual method, this is equivalent to an administrator entering the .disconnect command.
 
-|     |    |
+| Switch | Description |
 |:---:|:---|
 | -a | specifies use ADPCM codec (RTP and Speak Freely protocols only) |
 | -f | specifies that a connection started in the full duplex mode. |
@@ -269,7 +269,7 @@ These variations of the .mute and .unmute commands affect a group of stations at
 
 Where the various suffixes mean:
 
-|   |   |
+| Switch | Description  |
 |:---:|:---|
 | -a | All users (except yourself) |
 | -c | tbd conferences |
@@ -314,19 +314,23 @@ This variation of play4 command allows a recording to be played for a specifc us
 
 ### .users   
 .users ?  
-.users \<-b\> \<-c\> \<-t\>  
+.users [-b] [-c] [-q] [-s] [-t] [-T] [-v]
 
-The .users command lists the callsign of all conference users in order of login along with their attributes. This command is particularly useful for net control operators by enabling them to see more stations than will fit in the EchoLink client's info window.
+The .users command lists the callsign of all connected users in order of login along with their attributes. This command is particularly useful for net control operators by enabling them to see more stations than will fit in the EchoLink client's info window.
 
-|   |   |
+| Switch | Description |
 |:---:|:---|
-| -b | suppresses display of user attributes. |
+| -b | (bare) suppresses display of user attributes. |
 | -c | displays the amount of time each user has been connected. |
+| -q | suppresses logging of the .user command.  This is useful when the .user command is used by AJAX scripts to prevent the log from being filled with less than interesting information. |
 | -t | displays time since the user last transmitted. |
+| -T | sorts the user list by time since last transmission. |
+| -s | displays the user list in the same format as is presented to EchoLink users on the right hand side of their client. |
+| -v | displays the version number of user's client |
 
 The meaning of the attribute characters may be display by the ".user ?" command. They are as follows:
 
-|   |   |
+| Attribute | Description |
 |:---:|:---|
 | A | logged in as an administrator. |
 | a | ADPCM CODEC |
@@ -571,7 +575,7 @@ The .sweep command is used to generate an audio test tone or audio frequency swe
 
 .tonegen [-p] [-P] [-c [script \<script-file\>] [\<command\>]] !\<id\>
 
-|                |    |
+| Switch / Element | Description |
 |:---------------:|:---|
 | -p | Send the generated tone to the current nodes peers rather than the port itself. Peers are other nodes that are currently connected to the current nodes receiver. The option is useful for DTMF regeneration among other things. |
 | -P | Send generated tones to the current node as well as the node's peers. |
