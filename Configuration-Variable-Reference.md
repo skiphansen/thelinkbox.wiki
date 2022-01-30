@@ -207,6 +207,7 @@ Set this variable to included all hosts thelinkbox knows about in the hosts file
 #### LogFileRolloverType = 1
 
 This variable controls how often the log file is rolled over.
+
 	0 - logging disabled. (The Unix version will use syslog for logging)
 	1 - Never: single logfile, filename = tlb.log
 	2 - Never: new logfile opened everyday, filename = tbdmmddyy.log
@@ -567,6 +568,7 @@ The irlp.conf.sample file shows a typical configuration for a IRLP parallel port
 ### AudioChannel = 0
 
 The audio channel to use on the specified audio device.
+
 	0 = Mono
 	1 = right
 	2 = left
@@ -715,9 +717,11 @@ This variable specifies the tone level for tonespecs that do not explicitly set 
 ### DevName = /dev/parport0
 ### DevName = /dev/ttyd0
 The name of the parallel device to use:
+
 	For FreeBSD = /dev/ppi0
 	For Linux = /dev/parport0
 The name of the serial device to use:
+
 	For FreeBSD COM1 = /dev/ttyd0, COM2 = /dev/ttyd1
 	For RedHat Linux COM1 = /dev/ttyS0, COM2 = /dev/ttyS1
 
@@ -769,12 +773,14 @@ The DtmfCoverTone variable specifies a tone to play while a audio is muted becau
 
 ### DtmfCTCSSMode = 1
 The DtmfCTCSSMode variable specifies if CTCSS is required to enter DTMF commands.
+
 	0 - CTCSS not required (even if CTCSS is enabled by RxCTCSSMode)
 	1 - CTCSS required if CTCSS is enabled by RxCTCSSMode
 	2 - CTCSS always required
 
 ### DtmfMethod = 3
 The DtmfMethod variable selects the method thelinkbox will use to decode DTMF tones:
+
 	0 - none
 	1 - WB2REM / VA3TO style serial EchoLink interface boards
 	2 - IRLP parallel port interface
@@ -866,6 +872,7 @@ Undocumented. See linkbox/ports.cpp source.
 
 ### RadioCtrlMethod = 0
 The RadioCtrlMethod variable selects the method thelinkbox will use control the radio associated with this port. 
+
 	0 - none
 	1 - Doug Hall protocol via parallel port (also set DH_DataBit, DH_ClockBit)
 	2 - Doug Hall protocol via USB device GPIO (also set DH_DataBit, DH_ClockBit)
@@ -878,6 +885,7 @@ Set the RepeaterPort variable to 1 if this port is a repeater.  When RepeaterPor
 
 ### RxCosMethod = 5
 The RxCosMethod variable selects the method thelinkbox will use to determine if your receiver is receiving a signal:
+
 	0 - none
 	1 - Vox
 	2 - Parallel port (IRLP interface)
@@ -891,6 +899,7 @@ The RxCosMethod variable selects the method thelinkbox will use to determine if 
 ### RxCtcssMethod = 0
 The RxCtcssMethod variable selects the method thelinkbox will use to determine if a CTCSS tone is present on a received signal.  
 Note: must use the same hardware interface as RxCosMethod, i.e. if the RxCosMethod is a line on the serial port then RxCtcssMethod must be a different line on the same serial port.
+
 	0 - none
 	1 - Software CTCSS decoder
 	2 - Parallel port (IRLP interface)
@@ -903,6 +912,7 @@ Note: must use the same hardware interface as RxCosMethod, i.e. if the RxCosMeth
 
 ### RxCTCSSMode = 1
 The RxCTCSSMode variable sets the mode of CTCSS operation.
+
 	0 - Carrier squelch only
 	1 - Carrier and CTCSS
 	2 - Carrier or CTCSS
@@ -945,15 +955,17 @@ Set the ToneBurstFreq variable to the toneburst frequency for this receiver.
 
 ### ToneBurstMode = 0
 Set the ToneBurstMode variable to require a toneburst to activate this port's transmitter.
-	0 - tone burst not required
-	1 - tone burst required to key up repeater initially.
-	2 - tone burst or CTCSS required to key up repeater initially.
+
+        0 - tone burst not required
+        1 - tone burst required to key up repeater initially.
+        2 - tone burst or CTCSS required to key up repeater initially.
 
 ### ToneBurstMute = 1
 Set the ToneBurstMute variable to mute tonebursts
-	0 - tone burst mute disabled
-	1 - mute the toneburst that initially enables the transmitter
-	2 - mute all tonebursts
+
+        0 - tone burst mute disabled
+        1 - mute the toneburst that initially enables the transmitter
+        2 - mute all tonebursts
 
 ### ToneBurstTimeout = 50
 Set the ToneBurstTimeout variable to the number of seconds of inactivity (transmitter unkeyed) before requiring a ToneBurst to enable the transmitter again.
@@ -974,6 +986,7 @@ Set the TxCtcssFilter variable to insert an high pass filter in the transmitter'
 ### TxCtcssMethod = 0
 If you would like to add an CTCSS tone to the output audio stream you can set the TxCtcssMethod and CTCSSLevel variables.  
 NB: CTCSS tones are low frequencies that will not be passed correctly by the microphone input of most radios.
+
 	0 - Software CTCSS generation disabled
 	1 - Mix CTCSS tone on audio output
 
@@ -981,6 +994,7 @@ NB: CTCSS tones are low frequencies that will not be passed correctly by the mic
 The TxKeyMethod variable selects the method thelinkbox will use to key your transmitter:
 
 NB: On FreeBSD RTS is *active* when no program is running, so it's probably not a good idea to use RTS for PTT on FreeBSD.  
+
 	0 - none
 	1 - WB2REM / VA3TO style serial EchoLink interface boards
 	2 - Parallel port (IRLP interface)
