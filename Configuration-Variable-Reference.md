@@ -626,6 +626,12 @@ Set this to the number of milliseconds of idle tone sent before data.  Provides 
 
 By default Voip connections and disconnections are announced to the ports they are linked to. You may disable these voice announcements by setting the ConnectAnnouncements variable to zero.
 
+### ConnectCmd = script voip_connect.sh
+The ConnectCmd variable is used to execute commands when an VoIP connection is established. Unlike most configuration variables there can be more than one ConnectCmd variable in the configuration file, each one simply executes another command.
+
+### ConnectScript = path_to_script
+The VoIP port configuration variable ConnectScript sets the path to a script executed when a new VoIP connection is established.  The script is executed with two arguments, the callsign of the station that connected and the string "connected".
+
 ### COS_Bit = 128
 
 Parallel port status bit connected to COS
@@ -724,6 +730,12 @@ Note: Do not use "tlbcmd .set DevName" as this may lock up or crash the tlb prog
 ### DisableRateConversion = 1
 On some (all ?) versions of the kernel and some (all ?) versions of the audio subsystem sampling rate conversion between the 8Khz that thelinkbox uses and the 44.1 or 48 Khz sampling rate the CM108 chip actually supports in hardware results in an unacceptable amount of noise/clicking/buzzing being introduced.  Hence thelinkbox does it's own sampling rate conversion locally and opens the sound device @ 48Khz.  The DisableRateConversion variable disables the internal data rate conversion.
 
+### DisableWelcome = 1
+The VoIP DisableWelcome variable disables playback of the WelcomeFile when a VoIP connection is established.
+
+### DisconnectAfterWelcome = 1
+The DisconnectAfterWelcome variable causes VoIP connections to be disconnected automatically after the Welcome message is played.
+
 ### DiscFeed = 1
 If the sound board input is connected directly to the discriminator of your receiver set this variable.
 
@@ -788,6 +800,9 @@ Set this to the number of seconds between IDs.
 
 ### IdNoCTCSS = 0
 Undocumented. linkbox/ports.cpp logic seems to say enabling this variable mutes CTCSS for ID.
+
+### InConf = 1
+The InConf variable controls if a particular VoIP connection is connected to the packet level conference or not.  By default all VoIP connections RUNNING THE SAME CODEC are conferenced together by the conferencing code when ConfEnable is set to 1.  Individual VoIP connections may be removed from the conference by setting its InConf variable to zero.
 
 ### InitPPData = 255
 
@@ -949,10 +964,10 @@ Set the ToneBurstTimeout variable to the number of seconds of inactivity (transm
 ### ToneBurstToneID = 107
 id of the ToneSpec to play when ToneBurstTimeout expires.
 
-### twist = 15
+### Twist = 15
 ### ReverseTwist = 15
 Software DTMF decoder tuning parameters for DtmfMethod 3.
-If your touchtone pad has more twist than allowed by the the Bellcore specification decoded touchtones will be ignored.  The twist and ReverseTwist variables allow you to lower the limits if necessary.  
+If your touchtone pad has more twist than allowed by the the Bellcore specification decoded touchtones will be ignored.  The Twist and ReverseTwist variables allow you to lower the limits if necessary.  
 NB: increasing the acceptable twist will probably make the touchtone decoder more succeptable to voice falsing.  Change only if your touchtone encode pad does not work with the default values.
 Accepted twists, in dB.  twist = low tone louder than high tone, reverse twist high tone louder than low tone.
 
