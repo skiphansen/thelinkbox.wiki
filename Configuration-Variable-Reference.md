@@ -876,9 +876,6 @@ Set this variable to the gain to be used when mixing medium priority sources wit
 ### RepeaterPort = 0
 Set the RepeaterPort variable to 1 if this port is a repeater.  When RepeaterPort is set the port's receiver is automatically linked to the port's transmitter on startup.  Additionally the .unlink all and .unlink rf commands will not tear down the repeater link. The link can still be broken by a explicit .unlink command.
 
-### reversetwist
-Unodocumented. Only found in linkbox/configvars.cpp source code.
-
 ### RxCosMethod = 5
 The RxCosMethod variable selects the method thelinkbox will use to determine if your receiver is receiving a signal:
 	0 - none
