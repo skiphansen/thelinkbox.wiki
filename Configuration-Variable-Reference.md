@@ -271,7 +271,7 @@ NB: As of 6/29/2007 including QTH information in the hosts file breaks the EchoI
 
 #### RTP_Pass = yetanothersecret
 
-Set this variable to a password that to be used by Speak Freely or RTP clients to gain access to the conference.  Use the value "-" to accept connections with no password required.
+Set this variable to a password that to be used by Speak Freely or RTP clients to gain access to the conference.  Use the value "-" to accept Speak Freely or RTP connections with no password required. Use the value "!" (exclamation) to accept unauthenticated EchoLink connections.
 
 #### RTP_Port = 2074-2077
 
