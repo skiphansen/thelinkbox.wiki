@@ -342,26 +342,29 @@ The meaning of the attribute characters may be display by the ".user ?" command.
 
 | Attribute | Description |
 |:---:|:---|
-| A | logged in as an administrator. |
-| a | ADPCM CODEC |
-| B | a linked theBridge conference. |
-| C | a linked conference other than theBridge. |
-| c | chat text suppressed |
-| F | playing a file (using the .play or .test commands). |
-| f | Full duplex connection |
-| K | Kicked. |
-| L | lurker. |
-| M | audio and text are muted. |
-| m | audio is muted. |
-| P | a permanent connection (connected by a .connect command). |
-| R | receive only (monitored). |
-| S | logged in as a sysop. |
-| T | currently Talking. |
+| A | Administrator |
+| a | ADPCM codec |
+| B | theBridge conference |
+| C | Other conference |
+| c | Chat text suppressed |
+| F | playing file |
+| f | Full duplex |
+| K | Kicked |
+| L | Lurker |
+| M | audio and text Muted |
+| m | audio Muted |
+| n | Nailed up connection |
+| P | Permanent connection |
+| R | Receive only (monitored) |
+| S | Sysop |
+| T | Talking |
+| t | Text muted |
 | u | uLaw CODEC |
-| x | not currently active in the conference. |
+| x | inactive |
 | \* | using Asterisk protocol. |
-| 0 | using Speak Freely protocol. |
-| 1 | using RTP protocol. |
+| 0 | Speak Freely protocol. |
+| 1 | RTP protocol. |
+| 7 | G.726 codec. |
 | ! | an old version of theBridge which sent SDES packets containing a private "txt" extension field. |
 
 ### .belchfilter  
