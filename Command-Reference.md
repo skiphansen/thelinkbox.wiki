@@ -229,9 +229,9 @@ To generate a list of current port linkages run the .link command without argume
 
 The unlink command is (much a you might expect) the reverse of the .link command, it desolves links established with the .link command. The "all" argument removes all links between both ports and VoIP connections. The "rf" argument removes all links between RF ports, but leaves links between ports and Voip connections intact. The "voip" argument removes all links between ports and Voip connects, but leaves links between ports intact. If the argument is a single node name then all links to that node are desolved. Finally specific links can be desolved by specifing both the destination and source names.
 
-### .port [\<port name\>]
+### .port [-q] [\<port name\>]
 
-The .port command selects the active port for commands such as .id, .say, .tonegen, etc. When run without arguments the .port lists all ports with current port status. For example:
+The .port command selects the active port for commands such as .id, .say, .tonegen, etc. The "-q" switch suppresses logging of the .port command.  This is useful when the .port command is used by AJAX scripts to prevent the log from being filled with less than interesting information. When run without port name arguments the .port lists all ports with current port status. For example:
 
 tlb\> port  
 Available ports:  
