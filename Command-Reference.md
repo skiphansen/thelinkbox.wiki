@@ -233,12 +233,14 @@ The unlink command is (much a you might expect) the reverse of the .link command
 
 The .port command selects the active port for commands such as .id, .say, .tonegen, etc. The "-q" switch suppresses logging of the .port command.  This is useful when the .port command is used by AJAX scripts to prevent the log from being filled with less than interesting information. When run without port name arguments the .port lists all ports with current port status. For example:
 
-tlb\> port  
-Available ports:  
-  144 Rx  
-\> 440 Tx  
-  WR7NV-R  
-tlb\>  
+
+     tlb> port
+     Available ports:
+       144     Rx
+     > 440     Tx
+       WR7NV-R
+     tlb>
+
 
 This shows that port "144" is receiving a signal and the port "440" is transmitting. Additionally the '\>' character displayed in front of the 440 port indicates that it is the port currently selected for control.
 
